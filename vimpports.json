@@ -1,0 +1,9 @@
+[
+    {
+        "Protocol": "Both",
+        "Port": 7788,
+        "Ref": "ServerPort",
+        "Name": "Server Port",
+        "Description": "Game traffic and voice (UDP), server info and resource downloads (TCP)"
+    }
+]

@@ -1,0 +1,57 @@
+[
+    {
+        "DisplayName": "Server Name",
+        "Category": "VI:MP:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Name shown in the server list",
+        "Keywords": "name",
+        "FieldName": "name",
+        "InputType": "text",
+        "ParamFieldName": "name",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "My VI:MP server",
+        "EnumValues": {},
+        "SkipIfEmpty": true
+    },
+    {
+        "DisplayName": "Max Players",
+        "Category": "VI:MP:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of players",
+        "Keywords": "max",
+        "FieldName": "max",
+        "InputType": "number",
+        "ParamFieldName": "max",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "32",
+        "EnumValues": {},
+        "MinValue": "1"
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "VI:MP:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Password players need to join. Leave empty for no password",
+        "Keywords": "password",
+        "FieldName": "password",
+        "InputType": "password",
+        "ParamFieldName": "password",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "SkipIfEmpty": true
+    },
+    {
+        "DisplayName": "Server Version",
+        "Category": "VI:MP:stadia_controller",
+        "Subcategory": "Updates:update:2",
+        "Description": "'latest' for the newest stable release, or a version such as 0.3.8. Press Update after changing it",
+        "Keywords": "ServerVersion",
+        "FieldName": "ServerVersion",
+        "InputType": "text",
+        "ParamFieldName": "ServerVersion",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "latest",
+        "EnumValues": {}
+    }
+]
