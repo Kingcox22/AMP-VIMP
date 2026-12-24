@@ -1,0 +1,32 @@
+{
+    "mods": {
+        "vimp-trainer": {
+            "edits": [
+                {
+                    "about": "English menu",
+                    "find": "(?m)^Config\\.Locale\\s*=\\s*'[^']*'",
+                    "replace": "Config.Locale = 'en'"
+                }
+            ]
+        },
+        "bm_appearance": {
+            "edits": [
+                {
+                    "about": "server name",
+                    "find": "(?m)^    serverName\\s*=\\s*'[^']*'",
+                    "replace": "    serverName = 'Friday Night Squad'"
+                },
+                {
+                    "about": "no F7 key",
+                    "find": "(?m)^    switchKey\\s*=\\s*[^,\\r\\n]+,",
+                    "replace": "    switchKey = false,"
+                },
+                {
+                    "about": "Friday Night Squad spawn",
+                    "find": "(?m)^    spawns = \\{",
+                    "replace": "{match}\n        {id='fns', label='Friday Night Squad', detail='Our spot', x=-462.2, y=1115.1, z=201.8, exact=true, heading=1.29},"
+                }
+            ]
+        }
+    }
+}

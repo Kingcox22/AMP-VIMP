@@ -12,7 +12,41 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $V='{{ServerVersion}}'.Trim().TrimStart('v'); if ($V -eq '' -or $V -eq 'latest') { $V = (Invoke-RestMethod -UseBasicParsing -Uri 'https://api.github.com/repos/VI-MP/VI-MP/releases/latest').tag_name.TrimStart('v') }; $N = 'VI-MP-server-v' + $V + '-win64'; $B = 'https://github.com/VI-MP/VI-MP/releases/download/v' + $V + '/'; Set-Location -LiteralPath '{{$FullBaseDir}}'; if (Test-Path 'update_tmp') { Remove-Item -Recurse -Force 'update_tmp' }; New-Item -ItemType Directory 'update_tmp' | Out-Null; Write-Output ('Downloading ' + $N); Invoke-WebRequest -UseBasicParsing -Uri ($B + $N + '.zip') -OutFile 'update_tmp/server.zip'; Invoke-WebRequest -UseBasicParsing -Uri ($B + 'SHA256SUMS.txt') -OutFile 'update_tmp/sums.txt'; $H = (Get-FileHash -Algorithm SHA256 'update_tmp/server.zip').Hash; if (-not (Select-String -Quiet -SimpleMatch -Pattern ($H + '  ' + $N + '.zip') -Path 'update_tmp/sums.txt')) { throw 'Checksum does not match' }; Expand-Archive -Path 'update_tmp/server.zip' -DestinationPath 'update_tmp' -Force; $S = Join-Path 'update_tmp' $N; if (Test-Path 'server/server.cfg') { Write-Output 'Keeping the existing server folder'; Remove-Item -Recurse -Force (Join-Path $S 'server') }; Copy-Item -Path (Join-Path $S '*') -Destination '.' -Recurse -Force; Remove-Item -Recurse -Force 'update_tmp'; Write-Output ('VI:MP server ' + $V + ' installed')\"",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $V='{{ServerVersion}}'.Trim().TrimStart('v'); if ($V -eq '' -or $V -eq 'latest') { $V = (Invoke-RestMethod -UseBasicParsing -Uri 'https://api.github.com/repos/VI-MP/VI-MP/releases/latest').tag_name.TrimStart('v') }; $N = 'VI-MP-server-v' + $V + '-win64'; $B = 'https://github.com/VI-MP/VI-MP/releases/download/v' + $V + '/'; Set-Location -LiteralPath '{{$FullBaseDir}}'; if (Test-Path 'update_tmp') { Remove-Item -Recurse -Force 'update_tmp' }; New-Item -ItemType Directory 'update_tmp' | Out-Null; Write-Output ('Downloading ' + $N); Invoke-WebRequest -UseBasicParsing -Uri ($B + $N + '.zip') -OutFile 'update_tmp/server.zip'; Invoke-WebRequest -UseBasicParsing -Uri ($B + 'SHA256SUMS.txt') -OutFile 'update_tmp/sums.txt'; $H = (Get-FileHash -Algorithm SHA256 'update_tmp/server.zip').Hash; if (-not (Select-String -Quiet -SimpleMatch -Pattern ($H + '  ' + $N + '.zip') -Path 'update_tmp/sums.txt')) { throw 'Checksum does not match' }; Expand-Archive -Path 'update_tmp/server.zip' -DestinationPath 'update_tmp' -Force; $S = Join-Path 'update_tmp' $N; if (Test-Path 'server/server.cfg') { Write-Output 'Keeping the existing server folder'; Remove-Item -Recurse -Force (Join-Path $S 'server') }; Copy-Item -Path (Join-Path $S '*') -Destination '.' -Recurse -Force; Remove-Item -Recurse -Force 'update_tmp'; Set-Content -Path 'vimp-version.txt' -Value $V; Write-Output ('VI:MP server ' + $V + ' installed')\"",
         "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Mod Updater Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/Kingcox22/AMP-VIMP/main/vimp-update-mods.ps1",
+        "UpdateSourceArgs": "vimp-update-mods.ps1",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "UpdateMods",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Mod List Download",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/Kingcox22/AMP-VIMP/main/mods.json",
+        "UpdateSourceArgs": "mods.json",
+        "UpdateSourceTarget": "{{$FullBaseDir}}server",
+        "OverwriteExistingFiles": true,
+        "UpdateSourceConditionSetting": "UpdateMods",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Update Mods",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -ExecutionPolicy Bypass -File \"{{$FullBaseDir}}vimp-update-mods.ps1\" -Base \"{{$FullBaseDir}}.\" -Mods \"{{Mod_vimp_trainer}}{{Mod_bm_appearance}}{{Mod_vimp_death}}{{Mod_vimp_phone}}{{Mod_vimp_persist}}{{Mod_vimp_timeweather}}{{Mod_vimp_notify}}{{Mod_vimp_guard}}{{Mod_vimp_whitelist}}{{Mod_vimp_discord}}{{Mod_sj_doorlock}}{{Mod_sn_native_target}}{{ModList}}\"",
+        "UpdateSourceConditionSetting": "UpdateMods",
+        "UpdateSourceConditionValue": "true",
+        "SkipOnFailure": true
     }
 ]

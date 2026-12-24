@@ -53,5 +53,226 @@
         "IncludeInCommandLine": false,
         "DefaultValue": "latest",
         "EnumValues": {}
+    },
+    {
+        "DisplayName": "Update Mods",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Updates:update:2",
+        "Description": "When you press Update, also install and update the mods chosen under Mods. Settings kept across updates are in mods.json in the template repository",
+        "Keywords": "mods,update,resources",
+        "FieldName": "UpdateMods",
+        "InputType": "checkbox",
+        "ParamFieldName": "UpdateMods",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Trainer",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "F1 menu: vehicles, weapons, teleports, health, time and weather. [Mod page](https://resources.vimp.app/#/r/vimp-trainer). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-trainer",
+        "FieldName": "Mod_vimp_trainer",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_trainer",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "vimp-trainer,",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-trainer,"
+        }
+    },
+    {
+        "DisplayName": "BM Appearance",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Character creator, clothes shops and a spawn map. Do not use with Persist. [Mod page](https://resources.vimp.app/#/r/bm_appearance). Press Update after changing it",
+        "Keywords": "mod,mods,bm_appearance",
+        "FieldName": "Mod_bm_appearance",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_bm_appearance",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "bm_appearance,",
+        "EnumValues": {
+            "False": "",
+            "True": "bm_appearance,"
+        }
+    },
+    {
+        "DisplayName": "Death and Respawn",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Death screen with a countdown, then a hospital respawn. /revive for admins. [Mod page](https://resources.vimp.app/#/r/vimp-death). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-death",
+        "FieldName": "Mod_vimp_death",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_death",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "vimp-death,",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-death,"
+        }
+    },
+    {
+        "DisplayName": "Phone",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Calls, messages, camera, GPS and wallet. The screens are in Spanish. [Mod page](https://resources.vimp.app/#/r/vimp-phone). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-phone",
+        "FieldName": "Mod_vimp_phone",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_phone",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "vimp-phone,",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-phone,"
+        }
+    },
+    {
+        "DisplayName": "Persist",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Players return to their last place, health and clothes. Do not use with BM Appearance. [Mod page](https://resources.vimp.app/#/r/vimp-persist). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-persist",
+        "FieldName": "Mod_vimp_persist",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_persist",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-persist,"
+        }
+    },
+    {
+        "DisplayName": "Time and Weather",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Shared clock and weather with /time and /weather. Do not use with Trainer. [Mod page](https://resources.vimp.app/#/r/vimp-timeweather). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-timeweather",
+        "FieldName": "Mod_vimp_timeweather",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_timeweather",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-timeweather,"
+        }
+    },
+    {
+        "DisplayName": "Notifications",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "On-screen notifications, and /notify for admins. [Mod page](https://resources.vimp.app/#/r/vimp-notify). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-notify",
+        "FieldName": "Mod_vimp_notify",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_notify",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-notify,"
+        }
+    },
+    {
+        "DisplayName": "Guard",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Protection against floods, spam and cheating. May act on teleports, so check its settings if you use Trainer. [Mod page](https://resources.vimp.app/#/r/vimp-guard). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-guard",
+        "FieldName": "Mod_vimp_guard",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_guard",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-guard,"
+        }
+    },
+    {
+        "DisplayName": "Whitelist",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Only listed players can join. Add yourself to its list first, or you will be locked out. [Mod page](https://resources.vimp.app/#/r/vimp-whitelist). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-whitelist",
+        "FieldName": "Mod_vimp_whitelist",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_whitelist",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-whitelist,"
+        }
+    },
+    {
+        "DisplayName": "Discord",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Links Discord roles to admin rights. Needs setting up. [Mod page](https://resources.vimp.app/#/r/vimp-discord). Press Update after changing it",
+        "Keywords": "mod,mods,vimp-discord",
+        "FieldName": "Mod_vimp_discord",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_vimp_discord",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "vimp-discord,"
+        }
+    },
+    {
+        "DisplayName": "SJ Doorlock",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "Create and lock doors. [Mod page](https://resources.vimp.app/#/r/sj-doorlock). Press Update after changing it",
+        "Keywords": "mod,mods,sj-doorlock",
+        "FieldName": "Mod_sj_doorlock",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_sj_doorlock",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "sj-doorlock,"
+        }
+    },
+    {
+        "DisplayName": "Raycast Tester",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "A tool for mod makers: inspect and place objects. [Mod page](https://resources.vimp.app/#/r/sn-native-target). Press Update after changing it",
+        "Keywords": "mod,mods,sn-native-target",
+        "FieldName": "Mod_sn_native_target",
+        "InputType": "checkbox",
+        "ParamFieldName": "Mod_sn_native_target",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "sn-native-target,"
+        }
+    },
+    {
+        "DisplayName": "Other Mods",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Mods:extension:3",
+        "Description": "More mods, separated by commas: names or page links from [resources.vimp.app](https://resources.vimp.app/), or folders of your own. Press Update after changing it",
+        "Keywords": "mod,mods,other,custom",
+        "FieldName": "ModList",
+        "InputType": "text",
+        "ParamFieldName": "ModList",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "spawnpos",
+        "EnumValues": {}
     }
 ]
