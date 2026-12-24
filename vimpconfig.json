@@ -1,7 +1,7 @@
 [
     {
         "DisplayName": "Server Name",
-        "Category": "VI:MP:stadia_controller",
+        "Category": "VIMP:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Name shown in the server list",
         "Keywords": "name",
@@ -15,7 +15,7 @@
     },
     {
         "DisplayName": "Max Players",
-        "Category": "VI:MP:stadia_controller",
+        "Category": "VIMP:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Maximum number of players",
         "Keywords": "max",
@@ -29,7 +29,7 @@
     },
     {
         "DisplayName": "Server Password",
-        "Category": "VI:MP:stadia_controller",
+        "Category": "VIMP:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Password players need to join. Leave empty for no password",
         "Keywords": "password",
@@ -43,7 +43,7 @@
     },
     {
         "DisplayName": "Server Version",
-        "Category": "VI:MP:stadia_controller",
+        "Category": "VIMP:stadia_controller",
         "Subcategory": "Updates:update:2",
         "Description": "'latest' for the newest stable release, or a version such as 0.3.8. Press Update after changing it",
         "Keywords": "ServerVersion",
