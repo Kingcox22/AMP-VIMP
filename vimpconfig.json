@@ -42,6 +42,22 @@
         "SkipIfEmpty": true
     },
     {
+        "DisplayName": "Hide Status Lines",
+        "Category": "VIMP:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Keeps the '0 player(s) ... pkt/s' line that the server prints every 10 seconds out of the console. Joins, leaves, chat and errors still show. Restart this AMP instance after changing it",
+        "Keywords": "console,status,hide,spam,log",
+        "FieldName": "HiddenConsoleLines",
+        "InputType": "enum",
+        "ParamFieldName": "HiddenConsoleLines",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "^(?:\\[[\\d:]+\\] )?\\d+ player\\(s\\) \\[.*\\], \\d+ entities \\| in .+$",
+        "EnumValues": {
+            "^(?:\\[[\\d:]+\\] )?\\d+ player\\(s\\) \\[.*\\], \\d+ entities \\| in .+$": "Hidden (default)",
+            "^$": "Shown"
+        }
+    },
+    {
         "DisplayName": "Server Version",
         "Category": "VIMP:stadia_controller",
         "Subcategory": "Updates:update:2",
